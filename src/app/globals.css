@@ -1,0 +1,229 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Cinzel', serif;
+  --font-body: 'Crimson Text', serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --color-void: #020209;
+  --color-ember: #FF4B1F;
+  --color-gold: #F5A623;
+  --color-neon: #00FFB2;
+  --color-mist: #8B8FA8;
+  --color-surface: #0D0D1A;
+  --color-border: rgba(139, 143, 168, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-void);
+  color: #E8E8F0;
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+/* Noise texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-void);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-ember);
+  border-radius: 2px;
+}
+
+/* Selection */
+::selection {
+  background: rgba(255, 75, 31, 0.3);
+  color: #fff;
+}
+
+/* Typography */
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.05em;
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Glow effects */
+.glow-ember {
+  box-shadow: 0 0 30px rgba(255, 75, 31, 0.4), 0 0 60px rgba(255, 75, 31, 0.1);
+}
+
+.glow-gold {
+  box-shadow: 0 0 30px rgba(245, 166, 35, 0.4);
+}
+
+.text-glow-ember {
+  text-shadow: 0 0 20px rgba(255, 75, 31, 0.6), 0 0 40px rgba(255, 75, 31, 0.3);
+}
+
+.text-glow-gold {
+  text-shadow: 0 0 20px rgba(245, 166, 35, 0.6);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #FF4B1F 0%, #F5A623 50%, #FFD700 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-cool {
+  background: linear-gradient(135deg, #00FFB2 0%, #00C9FF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glass morphism */
+.glass {
+  background: rgba(13, 13, 26, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--color-border);
+}
+
+.glass-dark {
+  background: rgba(2, 2, 9, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--color-border);
+}
+
+/* Cinematic border */
+.border-cinematic {
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  position: relative;
+}
+
+.border-cinematic::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(135deg, rgba(255, 75, 31, 0.4), rgba(245, 166, 35, 0.2), transparent);
+  border-radius: inherit;
+  z-index: -1;
+}
+
+/* Progress bar animation */
+@keyframes progress-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.progress-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--color-ember) 0%,
+    var(--color-gold) 30%,
+    var(--color-ember) 60%,
+    var(--color-gold) 100%
+  );
+  background-size: 200% 100%;
+  animation: progress-shimmer 2s linear infinite;
+}
+
+/* Orbit animation */
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(120px) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(120px) rotate(-360deg); }
+}
+
+/* Pulse ring */
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+.pulse-ring::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid var(--color-ember);
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+/* Step card hover */
+.step-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.step-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Video player styles */
+video {
+  border-radius: 12px;
+}
+
+/* Input focus glow */
+input:focus, textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(255, 75, 31, 0.4), 0 0 20px rgba(255, 75, 31, 0.1);
+}
+
+/* Button press effect */
+button:active {
+  transform: scale(0.97);
+}
+
+/* Image grid hover */
+.img-grid-item {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.img-grid-item:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 32px rgba(255, 75, 31, 0.3);
+}
+
+/* Scan line effect for cinematic feel */
+@keyframes scan {
+  0% { top: -100%; }
+  100% { top: 100%; }
+}
+
+.scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(transparent, rgba(255, 75, 31, 0.05), transparent);
+  animation: scan 4s linear infinite;
+  pointer-events: none;
+}
